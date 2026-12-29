@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checker · HealthAssist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="brand-icon" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3L5 5.8V11.2C5 15.8 8 19.7 12 21C16 19.7 19 15.8 19 11.2V5.8L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M12 8.5V15.5M8.5 12H15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">HealthAssist</span>
+          <span class="brand-sub">Preliminary Assessment</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" class="nav-link" aria-current="page">Checker</a>
+        <a href="info.html" class="nav-link">Info</a>
+        <a href="#about" class="nav-link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <div class="page-header">
+      <h1>Symptom checker</h1>
+      <p id="stats" class="text-secondary"></p>
+    </div>
+
+    <ol class="stepper" aria-label="Assessment progress">
+      <li id="step-1" class="step-item is-active">
+        <span class="step-num" id="step-1-num">1</span>
+        <span>Choose symptoms</span>
+      </li>
+      <li id="step-2" class="step-item">
+        <span class="step-num">2</span>
+        <span>See result</span>
+      </li>
+    </ol>
+
+    <!-- Step 1: Choose symptoms -->
+    <section id="view-input" class="view is-active" aria-label="Choose symptoms">
+      <div class="grid">
+        <div class="checker-main">
+          <div class="card checker-card-body">
+            <div class="section-heading">
+              <h2>What symptoms are you experiencing?</h2>
+              <p class="text-secondary">Select every symptom that applies. Your severity score updates automatically.</p>
+            </div>
+            <div class="search-wrap">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M16.5 16.5L20.5 20.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <label class="sr" for="search">Search symptoms</label>
+              <input id="search" class="input" type="search" placeholder="Search symptoms, e.g. fever" autocomplete="off">
+            </div>
+            <div id="cat-filters" class="cat-filters" role="group" aria-label="Filter symptoms by body area"></div>
+            <div id="chips" class="symptom-groups" role="group" aria-label="Symptoms"></div>
+            <p id="empty" class="text-secondary" hidden>No symptom matches that search. Try a shorter word.</p>
+          </div>
+        </div>
+
+        <aside class="checker-sidebar" aria-label="Selected symptoms summary">
+          <div class="card summary-card">
+            <div class="summary-head">
+              <h3>Selected summary</h3>
+              <span id="sel-count" class="tag">0 selected</span>
+            </div>
+            <div class="summary-divider">
+              <div class="score-row">
+                <span>Severity score</span>
+                <strong id="sev" class="score-value">0</strong>
+              </div>
+              <progress id="bar" class="progress" value="0" max="30" aria-label="Severity score out of 30"></progress>
+              <p id="band" class="text-secondary">Select at least one symptom to calculate severity.</p>
+              <p class="text-secondary">Bands: low under 15, moderate 15–18, high 19+.</p>
+            </div>
+            <div id="tray" class="tags" aria-live="polite"></div>
+            <div class="summary-actions">
+              <button id="analyse" class="btn btn-primary btn-block" type="button" disabled>See result</button>
+              <button id="clear" class="btn btn-block" type="button" hidden>Clear all</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Step 2: See result -->
+    <section id="view-result" class="view" aria-label="Assessment result" aria-live="polite">
+      <div class="grid">
+        <div class="result-flow">
+          <div class="result-actions">
+            <button id="back" class="btn" type="button">Edit symptoms</button>
+          </div>
+
+          <section id="triage" class="result-section" aria-label="Urgency assessment"></section>
+          <section id="result-disease" class="result-section" aria-label="Likely disease"></section>
+          <section id="result-precautions" class="result-section" aria-label="Recommended precautions"></section>
+
+          <details id="how-details" class="card">
+            <summary>
+              <span>How it decided</span>
+              <svg class="summary-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </summary>
+            <div class="accordion-body how-stack">
+              <div id="tab-how"></div>
+              <div id="tab-why" class="why-panel"></div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- About section -->
+    <section id="about" class="about-section" aria-labelledby="about-heading">
+      <div class="section-heading">
+        <h2 id="about-heading">About HealthAssist</h2>
+        <p class="text-secondary">A calm, transparent rule-based medical triage assistant developed for ISP543.</p>
+      </div>
+      <div class="grid">
+        <article class="card about-card">
+          <h3>Rule-based inference</h3>
+          <p class="text-secondary">Uses 65 clinical IF-THEN rules with forward chaining to evaluate diagnosis, urgency, and precautions, plus backward chaining to test specific goals.</p>
+        </article>
+        <article class="card about-card">
+          <h3>Weighted severity triage</h3>
+          <p class="text-secondary">Symptom weights from 1 to 7 are derived from 3,360 clinical records across 26 diseases and 68 symptoms to classify low, moderate, or high urgency.</p>
+        </article>
+        <article class="card about-card">
+          <h3>Clinical boundary</h3>
+          <p class="text-secondary">This system is designed strictly for educational demonstration and cannot replace assessment by a qualified healthcare professional.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <span>ISP543 Expert System</span>
+        <span class="text-secondary">Team: Adam Hariz | Adam Rahimi | Ahmad Danial| Irfan Hakimi | Zulfazlee</span>
+      </div>
+      <p class="text-secondary">Medical disclaimer: Educational project only, not medical advice. In an emergency in Malaysia, call 999.</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/explain.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
