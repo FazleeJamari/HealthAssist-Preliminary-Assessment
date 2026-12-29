@@ -1,4 +1,4 @@
-# Ward Watch – ISP543 Medical Expert System
+# HealthAssist – ISP543 Medical Expert System
 
 Open `index.html` (double-click, or VS Code "Live Server"). No install or build step.
 
